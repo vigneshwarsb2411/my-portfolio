@@ -27,7 +27,7 @@ const highlights = [
     icon: <Users size={20} className="text-blue-600" />,
     title: "Technical Leadership",
     description:
-      "Leading cross-functional engineering teams, driving design reviews, and mentoring developers across the stack.",
+      "Leading 15+ engineers across 2 teams, driving design reviews, and growing campus hires into team leads.",
   },
 ];
 

@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Layers, Shield, Globe, Rocket, Cloud, Zap } from "lucide-react";
+import { Layers, Shield, Globe, Rocket, Cloud, Zap, Sparkles, Bot, GraduationCap } from "lucide-react";
 import { SectionHeading, SpotlightCard } from "./motion";
 
 const architectureHighlights = [
@@ -20,9 +20,9 @@ const architectureHighlights = [
     title: "OAuth-Secured APIM Gateway — Apigee",
     company: "Rocket Companies · Principal Architect",
     description:
-      "Designed and implemented a large-scale OAuth 2.0-based API Management gateway using Azure APIM and Apigee — reduced API latency by 80%, securing and governing API access across the entire loan servicing ecosystem covering 5+ million loans.",
+      "Designed and implemented a large-scale OAuth 2.0-based API Management gateway using Azure APIM and Apigee — reduced API latency by 80%, securing and governing API access across the entire loan servicing ecosystem covering 5+ million loans. The platform now handles more than 2 billion API requests a month.",
     role: "Lead architect for the Azure APIM and Apigee integration and OAuth security model — defined gateway policies, rate limits, and authentication flows. Reduced API latency by 80% and established org-wide authentication standards.",
-    impact: "80% API latency reduction · 5M+ loans governed · Enterprise-wide API security",
+    impact: "80% API latency reduction · 2B+ requests a month · 5M+ loans governed",
     tech: ["Apigee", "OAuth 2.0", "API Management", "Security", "Azure", "Node.js"],
   },
   {
@@ -54,6 +54,16 @@ const architectureHighlights = [
     role: "Led the architecture of the white-label platform — multi-tenancy design, theme system, CQRS implementation, Circuit Breaker patterns, and CI/CD pipeline setup.",
     impact: "Multiple brand launches · Single multi-tenant platform",
     tech: ["React.js", "Next.js", "Node.js", "Azure", "CQRS", "Circuit Breaker", "Multi-tenancy", "Tailwind CSS"],
+  },
+  {
+    icon: <Sparkles size={22} className="text-blue-600" />,
+    title: "Intent-Aware AI Servicing Experience",
+    company: "Mortgage Servicing · AI Architecture",
+    description:
+      "Designed an AI-driven customer experience in which an LLM agent reads a customer's recent activity to work out what they most likely came to do — such as making a payment or downloading a statement — and surfaces that first on their dashboard, instead of making them navigate the site.",
+    role: "Architected the intent platform and built MCP servers on top of existing microservices so the agent fetches data only through governed APIs, with guardrails that keep personal and loan data away from the model. Presented the design to senior leadership with a C4 model, one level per audience.",
+    impact: "Contextual experience · PII guardrails · Leadership sign-off",
+    tech: ["LLM Agents", "MCP", "Microservices", "AI Guardrails", "C4 Model", "API Management"],
   },
 ];
 
@@ -97,6 +107,23 @@ const engineeringProjects = [
     role: "Engineered reusable React components and responsive layouts, full-stack on Quizart.",
     tech: ["React.js", "Node.js", "Socket.IO", "Material UI", "Bootstrap"],
     impact: "Library adopted across Lloyds digital products",
+  },
+];
+
+const independentProjects = [
+  {
+    icon: <Bot size={18} className="text-blue-500" />,
+    title: "RAG AI Agents",
+    description:
+      "Retrieval-augmented generation agents built on large language models, grounded in a vector database so answers come from real source documents.",
+    tech: ["Claude", "RAG", "Vector Database", "LLM Agents"],
+  },
+  {
+    icon: <GraduationCap size={18} className="text-blue-500" />,
+    title: "CoTeachly",
+    description:
+      "A teacher-focused school app for K-12 schools in Tamil Nadu, India, with daily dashboards, attendance and homework tracking for teachers.",
+    tech: ["EdTech", "K-12"],
   },
 ];
 
@@ -228,6 +255,49 @@ export default function Projects() {
                       +{project.tech.length - 4}
                     </span>
                   )}
+                </div>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+
+        {/* Independent Projects */}
+        <div>
+          <div className="flex items-center gap-3 mb-6 mt-12">
+            <span className="text-sm font-semibold text-slate-500 dark:text-slate-400">
+              Independent Projects
+            </span>
+          </div>
+
+          <div className="grid sm:grid-cols-2 gap-5">
+            {independentProjects.map((project, i) => (
+              <motion.div
+                key={project.title}
+                initial={{ opacity: 0, y: 24 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "-40px" }}
+                transition={{ duration: 0.6, delay: i * 0.08, ease: [0.22, 1, 0.36, 1] }}
+                whileHover={{ y: -6 }}
+                className="bg-white dark:bg-slate-800/70 rounded-2xl border border-slate-100 dark:border-slate-700/70 p-6 flex flex-col hover:border-blue-200 dark:hover:border-blue-700 hover:shadow-xl hover:shadow-blue-900/5 transition-[border-color,box-shadow]"
+              >
+                <div className="mb-3 w-10 h-10 rounded-xl bg-blue-50 dark:bg-blue-900/40 flex items-center justify-center">
+                  {project.icon}
+                </div>
+                <h3 className="font-display font-bold text-slate-900 dark:text-white text-lg mb-2 leading-snug">
+                  {project.title}
+                </h3>
+                <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-4 flex-1">
+                  {project.description}
+                </p>
+                <div className="flex flex-wrap gap-1.5">
+                  {project.tech.map((t) => (
+                    <span
+                      key={t}
+                      className="text-xs bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 px-2 py-0.5 rounded-full"
+                    >
+                      {t}
+                    </span>
+                  ))}
                 </div>
               </motion.div>
             ))}

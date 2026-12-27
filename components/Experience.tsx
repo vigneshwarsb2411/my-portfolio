@@ -20,6 +20,7 @@ const experience = [
       "Led Rocket Mortgage platform integration — defined API contracts, data mapping, and orchestration workflows using Saga pattern to coordinate distributed transactions between two of the largest US mortgage platforms",
       "Architected multi-brand white-label mortgage servicing platform on a shared multi-tenant architecture; delivered Forbearance, Payments, Digital Home Advisor, and One-Time Links as Technical Lead using CQRS and Circuit Breaker patterns",
       "Defined reference architectures, led architecture review governance, and authored ADRs adopted across 5+ product teams — establishing engineering standards for microservices, event-driven systems, and cloud-native design",
+      "Led and mentored 15+ engineers across 2 teams — grew campus hires into team leads (one now co-leads the white-label website team) and trained successors to run a four-stream lead role across mobile, web, API and white-label before moving to the US",
     ],
     tech: ["React", "Node.js", "Spring Boot", "Apigee", "OAuth 2.0", "Azure", "Kubernetes", "Docker", "Kafka", "Microservices", "GCP", "Redis", "Distributed Systems", "Multi-Tenancy", "Outbox Pattern", "Saga Pattern", "CQRS", "Strangler Fig"],
   },
