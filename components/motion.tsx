@@ -143,25 +143,29 @@ export function CountUp({ value, className }: { value: string; className?: strin
   const ref = useRef<HTMLSpanElement>(null);
   const inView = useInView(ref, { once: true });
   const match = value.match(/^([^\d]*)(\d+(?:\.\d+)?)(.*)$/);
+  const prefix = match ? match[1] : "";
+  const suffix = match ? match[3] : "";
   const target = match ? parseFloat(match[2]) : 0;
-  const [n, setN] = useState(0);
+  // Show the real number until the animation starts, so it is never stuck at 0
+  const [n, setN] = useState<number | null>(null);
 
   useEffect(() => {
-    if (!inView || !match) return;
+    if (!inView || !target) return;
     const controls = animate(0, target, {
       duration: 1.6,
       ease: "easeOut",
       onUpdate: (v) => setN(v),
+      onComplete: () => setN(target),
     });
     return () => controls.stop();
-  }, [inView, target, match]);
+  }, [inView, target]);
 
   if (!match) return <span className={className}>{value}</span>;
   return (
     <span ref={ref} className={className}>
-      {match[1]}
-      {Math.round(n)}
-      {match[3]}
+      {prefix}
+      {n === null ? target : Math.round(n)}
+      {suffix}
     </span>
   );
 }
