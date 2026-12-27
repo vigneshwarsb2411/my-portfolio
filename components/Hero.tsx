@@ -279,16 +279,6 @@ export default function Hero() {
                   />
                 </div>
               </div>
-
-              <motion.div
-                initial={{ opacity: 0, x: 20 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ delay: 1.3, duration: 0.6, ease }}
-                className="absolute -bottom-5 -left-6 md:-left-10 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 shadow-xl px-4 py-3"
-              >
-                <p className="text-[11px] text-slate-500 dark:text-slate-400">API gateway</p>
-                <p className="font-display text-lg font-bold text-slate-900 dark:text-white">80% lower latency</p>
-              </motion.div>
             </motion.div>
           </motion.div>
         </div>
