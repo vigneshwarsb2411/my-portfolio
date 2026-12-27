@@ -1,6 +1,8 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { motion, useScroll, useSpring } from "framer-motion";
+import { useRef } from "react";
+import { SectionHeading, SpotlightCard } from "./motion";
 import { Briefcase, GraduationCap } from "lucide-react";
 
 const experience = [
@@ -59,39 +61,40 @@ const experience = [
 ];
 
 export default function Experience() {
-  return (
-    <section id="experience" className="py-24 bg-slate-50 dark:bg-slate-800/50">
-      <div className="max-w-6xl mx-auto px-6">
-        <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="mb-14"
-        >
-          <p className="text-blue-600 font-semibold text-sm uppercase tracking-widest mb-3">
-            Career Journey
-          </p>
-          <h2 className="text-3xl md:text-4xl font-extrabold text-slate-900 dark:text-white">
-            Experience &amp; Education
-          </h2>
-        </motion.div>
+  const lineRef = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({ target: lineRef, offset: ["start 75%", "end 60%"] });
+  const fill = useSpring(scrollYProgress, { stiffness: 90, damping: 24 });
 
-        <div className="relative">
+  return (
+    <section id="experience" className="py-24 md:py-32 bg-slate-50 dark:bg-slate-900">
+      <div className="max-w-6xl mx-auto px-6">
+        <SectionHeading eyebrow="Career journey">Experience &amp; Education</SectionHeading>
+
+        <div className="relative" ref={lineRef}>
           <div className="absolute left-4 md:left-6 top-0 bottom-0 w-px bg-slate-200 dark:bg-slate-700" />
+          {/* Line that fills as you scroll */}
+          <motion.div
+            aria-hidden
+            className="absolute left-4 md:left-6 top-0 bottom-0 w-[2px] -ml-[0.5px] origin-top bg-gradient-to-b from-blue-600 via-sky-400 to-indigo-500"
+            style={{ scaleY: fill }}
+          />
 
           <div className="space-y-10">
             {experience.map((item, i) => (
               <motion.div
                 key={i}
-                initial={{ opacity: 0, x: -20 }}
+                initial={{ opacity: 0, x: -30 }}
                 whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: i * 0.1 }}
+                viewport={{ once: true, margin: "-80px" }}
+                transition={{ duration: 0.7, delay: Math.min(i * 0.05, 0.2), ease: [0.22, 1, 0.36, 1] }}
                 className="relative pl-12 md:pl-16"
               >
-                <div
-                  className={`absolute left-0 md:left-2 top-1 w-8 h-8 rounded-full flex items-center justify-center border-2 ${
+                <motion.div
+                  initial={{ scale: 0 }}
+                  whileInView={{ scale: 1 }}
+                  viewport={{ once: true, margin: "-80px" }}
+                  transition={{ type: "spring", stiffness: 300, damping: 15, delay: 0.15 }}
+                  className={`absolute left-0 md:left-2 top-1 z-10 w-8 h-8 rounded-full flex items-center justify-center border-2 ring-4 ring-slate-50 dark:ring-slate-900 ${
                     item.type === "work"
                       ? "bg-blue-600 border-blue-600"
                       : "bg-white dark:bg-slate-800 border-slate-300 dark:border-slate-600"
@@ -102,9 +105,9 @@ export default function Experience() {
                   ) : (
                     <GraduationCap size={14} className="text-slate-500 dark:text-slate-400" />
                   )}
-                </div>
+                </motion.div>
 
-                <div className="bg-white dark:bg-slate-800 rounded-2xl border border-slate-100 dark:border-slate-700 p-6 hover:border-blue-100 dark:hover:border-blue-800 hover:shadow-sm transition-all">
+                <SpotlightCard tilt={2} className="bg-white dark:bg-slate-800/70 rounded-2xl border border-slate-100 dark:border-slate-700/70 p-6 hover:border-blue-200 dark:hover:border-blue-700 hover:shadow-xl hover:shadow-blue-900/5 transition-[border-color,box-shadow]">
                   <div className="flex flex-wrap items-start justify-between gap-2 mb-1">
                     <h3 className="font-bold text-slate-900 dark:text-white text-base">
                       {item.role}
@@ -143,14 +146,14 @@ export default function Experience() {
                       {item.tech.map((t) => (
                         <span
                           key={t}
-                          className="text-xs font-medium bg-blue-50 dark:bg-blue-900/40 text-blue-700 dark:text-blue-300 px-2.5 py-0.5 rounded-full"
+                          className="text-xs font-medium transition-colors hover:bg-blue-600 hover:text-white dark:hover:bg-blue-500 bg-blue-50 dark:bg-blue-900/40 text-blue-700 dark:text-blue-300 px-2.5 py-0.5 rounded-full"
                         >
                           {t}
                         </span>
                       ))}
                     </div>
                   )}
-                </div>
+                </SpotlightCard>
               </motion.div>
             ))}
           </div>

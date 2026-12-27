@@ -1,7 +1,8 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Layers, Shield, Globe, Rocket, Cloud, ExternalLink, Zap } from "lucide-react";
+import { Layers, Shield, Globe, Rocket, Cloud, Zap } from "lucide-react";
+import { SectionHeading, SpotlightCard } from "./motion";
 
 const architectureHighlights = [
   {
@@ -101,27 +102,14 @@ const engineeringProjects = [
 
 export default function Projects() {
   return (
-    <section id="projects" className="py-24 bg-slate-50 dark:bg-slate-800/50">
+    <section id="projects" className="py-24 md:py-32 bg-slate-50 dark:bg-slate-900">
       <div className="max-w-6xl mx-auto px-6">
-        <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="mb-14"
-        >
-          <p className="text-blue-600 font-semibold text-sm uppercase tracking-widest mb-3">
-            Featured Work
-          </p>
-          <h2 className="text-3xl md:text-4xl font-extrabold text-slate-900 dark:text-white">
-            Projects &amp; Impact
-          </h2>
-        </motion.div>
+        <SectionHeading eyebrow="Featured work">Projects &amp; Impact</SectionHeading>
 
         {/* Architecture Highlights */}
         <div className="mb-10">
           <div className="flex items-center gap-3 mb-6">
-            <span className="text-xs font-bold text-blue-600 uppercase tracking-widest">
+            <span className="text-sm font-semibold text-blue-600 dark:text-blue-400">
               Architecture Highlights
             </span>
             <span className="text-xs bg-blue-600 text-white font-semibold px-2 py-0.5 rounded-full">
@@ -133,20 +121,27 @@ export default function Projects() {
             {architectureHighlights.map((project, i) => (
               <motion.div
                 key={project.title}
-                initial={{ opacity: 0, y: 24 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: i * 0.08 }}
-                className="bg-white dark:bg-slate-800 rounded-2xl border border-blue-100 dark:border-blue-900/50 p-7 flex flex-col hover:shadow-lg hover:border-blue-200 dark:hover:border-blue-700 transition-all"
+                initial={{ opacity: 0, y: 40, scale: 0.97 }}
+                whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                viewport={{ once: true, margin: "-60px" }}
+                transition={{ duration: 0.7, delay: (i % 2) * 0.1, ease: [0.22, 1, 0.36, 1] }}
+                className={i === architectureHighlights.length - 1 && architectureHighlights.length % 2 === 1 ? "md:col-span-2" : ""}
               >
-                <div className="flex items-start justify-between mb-3">
-                  <div className="w-10 h-10 bg-blue-50 dark:bg-blue-900/40 rounded-xl flex items-center justify-center flex-shrink-0">
+              <SpotlightCard className="h-full bg-white dark:bg-slate-800/70 rounded-3xl border border-blue-100 dark:border-blue-900/50 p-7 flex flex-col hover:shadow-2xl hover:shadow-blue-900/10 hover:border-blue-200 dark:hover:border-blue-700 transition-[border-color,box-shadow]">
+                <div className="flex h-full flex-col">
+                <div className="flex items-start justify-between mb-4">
+                  <motion.div
+                    whileHover={{ rotate: 8, scale: 1.1 }}
+                    className="w-11 h-11 bg-gradient-to-br from-blue-50 to-sky-100 dark:from-blue-900/50 dark:to-sky-900/30 rounded-xl flex items-center justify-center flex-shrink-0"
+                  >
                     {project.icon}
-                  </div>
-                  <ExternalLink size={15} className="text-slate-200 dark:text-slate-600" />
+                  </motion.div>
+                  <span className="font-display text-sm font-semibold text-slate-300 dark:text-slate-600 tabular-nums">
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
                 </div>
 
-                <h3 className="font-bold text-slate-900 dark:text-white text-base leading-snug mb-1">
+                <h3 className="font-display font-bold text-slate-900 dark:text-white text-lg leading-snug mb-1 group-hover:text-blue-700 dark:group-hover:text-blue-300 transition-colors">
                   {project.title}
                 </h3>
                 <p className="text-xs font-semibold text-blue-600 mb-3">
@@ -181,6 +176,8 @@ export default function Projects() {
                     </span>
                   ))}
                 </div>
+                </div>
+              </SpotlightCard>
               </motion.div>
             ))}
           </div>
@@ -189,7 +186,7 @@ export default function Projects() {
         {/* Engineering Projects */}
         <div>
           <div className="flex items-center gap-3 mb-6 mt-12">
-            <span className="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest">
+            <span className="text-sm font-semibold text-slate-500 dark:text-slate-400">
               Engineering Projects
             </span>
           </div>
@@ -198,11 +195,12 @@ export default function Projects() {
             {engineeringProjects.map((project, i) => (
               <motion.div
                 key={project.title}
-                initial={{ opacity: 0, y: 20 }}
+                initial={{ opacity: 0, y: 24 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: i * 0.07 }}
-                className="bg-white dark:bg-slate-800 rounded-2xl border border-slate-100 dark:border-slate-700 p-5 flex flex-col hover:border-slate-200 dark:hover:border-slate-600 hover:shadow-sm transition-all"
+                viewport={{ once: true, margin: "-40px" }}
+                transition={{ duration: 0.6, delay: i * 0.08, ease: [0.22, 1, 0.36, 1] }}
+                whileHover={{ y: -6 }}
+                className="bg-white dark:bg-slate-800/70 rounded-2xl border border-slate-100 dark:border-slate-700/70 p-5 flex flex-col hover:border-blue-200 dark:hover:border-blue-700 hover:shadow-xl hover:shadow-blue-900/5 transition-[border-color,box-shadow]"
               >
                 <div className="mb-3">{project.icon}</div>
                 <h3 className="font-bold text-slate-800 dark:text-white text-sm mb-0.5 leading-snug">

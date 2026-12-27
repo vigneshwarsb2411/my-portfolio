@@ -2,32 +2,116 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
+@theme {
+  --font-display: var(--font-space), "Space Grotesk", system-ui, sans-serif;
+}
+
 :root {
   --background: #ffffff;
   --foreground: #0f172a;
 }
 
-* {
+.dark {
+  --background: #0b1120;
+  --foreground: #e2e8f0;
+}
+
+html {
   scroll-behavior: smooth;
+  scroll-padding-top: 80px;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  overflow-x: clip;
+}
+
+::selection {
+  background: #2563eb;
+  color: #fff;
 }
 
 /* Custom scrollbar */
 ::-webkit-scrollbar {
-  width: 6px;
+  width: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: #f1f5f9;
+  background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-  background: #94a3b8;
-  border-radius: 3px;
+  background: linear-gradient(#3b82f6, #0ea5e9);
+  border-radius: 8px;
 }
-::-webkit-scrollbar-thumb:hover {
-  background: #64748b;
+
+/* Slow drifting colour blobs behind the hero */
+@keyframes drift-a {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(-60px, 40px) scale(1.12); }
+}
+@keyframes drift-b {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(70px, -30px) scale(0.92); }
+}
+@keyframes drift-c {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(-30px, -50px) scale(1.08); }
+}
+.blob-a { animation: drift-a 16s ease-in-out infinite; }
+.blob-b { animation: drift-b 19s ease-in-out infinite; }
+.blob-c { animation: drift-c 22s ease-in-out infinite; }
+
+/* Endless tech strip */
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.marquee-track { animation: marquee 38s linear infinite; }
+.marquee:hover .marquee-track { animation-play-state: paused; }
+
+/* Rotating gradient border */
+@property --angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+@keyframes spin-angle {
+  to { --angle: 360deg; }
+}
+.glow-border {
+  position: relative;
+  isolation: isolate;
+}
+.glow-border::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  background: conic-gradient(from var(--angle), #2563eb, #38bdf8, #a5b4fc, #2563eb);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  animation: spin-angle 6s linear infinite;
+  z-index: -1;
+}
+
+/* Text with a moving sheen */
+@keyframes sheen {
+  to { background-position: 200% center; }
+}
+.text-sheen {
+  background: linear-gradient(90deg, #2563eb, #0ea5e9, #6366f1, #2563eb);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: sheen 6s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .blob-a, .blob-b, .blob-c, .marquee-track, .glow-border::before, .text-sheen {
+    animation: none !important;
+  }
 }

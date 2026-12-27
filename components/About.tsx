@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion";
 import { Code2, Layers, Users, Zap } from "lucide-react";
+import { Reveal, SectionHeading, SpotlightCard, staggerChild, staggerParent } from "./motion";
 
 const highlights = [
   {
@@ -32,33 +33,17 @@ const highlights = [
 
 export default function About() {
   return (
-    <section id="about" className="py-24 bg-white dark:bg-slate-900">
+    <section id="about" className="py-24 md:py-32 bg-white dark:bg-[#0b1120]">
       <div className="max-w-6xl mx-auto px-6">
-        <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-        >
-          <p className="text-blue-600 font-semibold text-sm uppercase tracking-widest mb-3">
-            About Me
-          </p>
-          <h2 className="text-3xl md:text-4xl font-extrabold text-slate-900 dark:text-white mb-6">
-            Turning complexity into
-            <br />
-            <span className="text-blue-600">elegant systems</span>
-          </h2>
-        </motion.div>
+        <SectionHeading eyebrow="About me" className="mb-6">
+          Turning complexity into
+          <br />
+          <span className="text-sheen">elegant systems</span>
+        </SectionHeading>
 
         <div className="grid md:grid-cols-2 gap-12 mt-10">
           {/* Bio */}
-          <motion.div
-            initial={{ opacity: 0, x: -24 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6, delay: 0.1 }}
-            className="space-y-5 text-slate-600 dark:text-slate-300 leading-relaxed"
-          >
+          <Reveal x={-24} y={0} delay={0.1} className="space-y-5 text-slate-600 dark:text-slate-300 leading-relaxed text-[17px]">
             <p>
               I&apos;m <strong className="text-slate-800 dark:text-white">Vigneshwar Balakrishnan</strong>, a
               Full Stack Technical Architect with over <strong className="text-slate-800 dark:text-white">12 years</strong> of
@@ -92,29 +77,33 @@ export default function About() {
                 LinkedIn →
               </a>
             </div>
-          </motion.div>
+          </Reveal>
 
           {/* Highlight cards */}
           <motion.div
-            initial={{ opacity: 0, x: 24 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6, delay: 0.2 }}
+            variants={staggerParent}
+            initial="hidden"
+            whileInView="show"
+            viewport={{ once: true, margin: "-60px" }}
             className="grid grid-cols-1 sm:grid-cols-2 gap-4"
           >
             {highlights.map((item) => (
-              <div
-                key={item.title}
-                className="bg-slate-50 dark:bg-slate-800 border border-slate-100 dark:border-slate-700 rounded-2xl p-5 hover:border-blue-100 dark:hover:border-blue-800 hover:bg-blue-50/40 dark:hover:bg-blue-900/20 transition-colors"
-              >
-                <div className="mb-3">{item.icon}</div>
+              <motion.div key={item.title} variants={staggerChild}>
+              <SpotlightCard className="h-full bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-700/70 rounded-2xl p-5 hover:border-blue-200 dark:hover:border-blue-700 transition-colors">
+                <motion.div
+                  className="mb-3 w-10 h-10 rounded-xl bg-blue-100/70 dark:bg-blue-500/15 flex items-center justify-center"
+                  whileHover={{ rotate: -8, scale: 1.1 }}
+                >
+                  {item.icon}
+                </motion.div>
                 <h3 className="font-semibold text-slate-800 dark:text-white mb-1.5 text-sm">
                   {item.title}
                 </h3>
-                <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
+                <p className="text-sm text-slate-500 dark:text-slate-400 leading-relaxed">
                   {item.description}
                 </p>
-              </div>
+              </SpotlightCard>
+              </motion.div>
             ))}
           </motion.div>
         </div>

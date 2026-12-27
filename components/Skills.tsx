@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+import { SectionHeading, SpotlightCard, staggerChild, staggerParent } from "./motion";
 
 const skillCategories = [
   {
@@ -57,48 +58,67 @@ const skillCategories = [
   },
 ];
 
+const marquee = ["Java", "Spring Boot", "Kafka", "Redis", "Azure", "GCP", "Kubernetes", "Docker", "Apigee", "OAuth 2.0", "React", "Next.js", "Node.js", "TypeScript", "MongoDB", "MySQL", "Microservices", "CQRS", "Saga", "Outbox", "Dynatrace", "Splunk"];
+
 export default function Skills() {
   return (
-    <section id="skills" className="py-24 bg-white dark:bg-slate-900">
+    <section id="skills" className="py-24 md:py-32 bg-white dark:bg-[#0b1120]">
       <div className="max-w-6xl mx-auto px-6">
-        <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="mb-14"
-        >
-          <p className="text-blue-600 font-semibold text-sm uppercase tracking-widest mb-3">
-            Toolkit
-          </p>
-          <h2 className="text-3xl md:text-4xl font-extrabold text-slate-900 dark:text-white">
-            Skills &amp; Technologies
-          </h2>
-        </motion.div>
+        <SectionHeading eyebrow="Toolkit">Skills &amp; Technologies</SectionHeading>
+      </div>
 
+      {/* Moving strip of core tech */}
+      <div className="marquee relative mb-14 overflow-hidden border-y border-slate-100 dark:border-slate-800 py-4 [mask-image:linear-gradient(90deg,transparent,black_10%,black_90%,transparent)]">
+        <div className="marquee-track flex w-max gap-10">
+          {[...marquee, ...marquee].map((t, i) => (
+            <span
+              key={i}
+              aria-hidden={i >= marquee.length}
+              className="font-display text-xl md:text-2xl font-semibold text-slate-300 dark:text-slate-600 hover:text-blue-600 dark:hover:text-blue-400 transition-colors whitespace-nowrap"
+            >
+              {t}
+            </span>
+          ))}
+        </div>
+      </div>
+
+      <div className="max-w-6xl mx-auto px-6">
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {skillCategories.map((cat, i) => (
             <motion.div
               key={cat.category}
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: 24 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: i * 0.07 }}
-              className="bg-slate-50 dark:bg-slate-800 border border-slate-100 dark:border-slate-700 rounded-2xl p-6 hover:border-blue-100 dark:hover:border-blue-700 hover:bg-blue-50/30 dark:hover:bg-blue-900/20 transition-colors"
+              viewport={{ once: true, margin: "-40px" }}
+              transition={{ duration: 0.6, delay: (i % 3) * 0.08, ease: [0.22, 1, 0.36, 1] }}
             >
-              <h3 className="text-xs font-bold text-blue-600 uppercase tracking-widest mb-4">
-                {cat.category}
-              </h3>
-              <div className="flex flex-wrap gap-2">
-                {cat.skills.map((skill) => (
-                  <span
-                    key={skill}
-                    className="text-sm text-slate-700 dark:text-slate-300 bg-white dark:bg-slate-700 border border-slate-200 dark:border-slate-600 px-3 py-1 rounded-lg font-medium"
-                  >
-                    {skill}
-                  </span>
-                ))}
-              </div>
+              <SpotlightCard
+                tilt={4}
+                className="h-full bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-700/70 rounded-2xl p-6 hover:border-blue-200 dark:hover:border-blue-700 transition-colors"
+              >
+                <h3 className="flex items-center gap-2 text-sm font-semibold text-blue-600 dark:text-blue-400 mb-4">
+                  <span className="w-1.5 h-1.5 rounded-full bg-blue-600 dark:bg-blue-400" />
+                  {cat.category}
+                </h3>
+                <motion.div
+                  className="flex flex-wrap gap-2"
+                  variants={staggerParent}
+                  initial="hidden"
+                  whileInView="show"
+                  viewport={{ once: true }}
+                >
+                  {cat.skills.map((skill) => (
+                    <motion.span
+                      key={skill}
+                      variants={staggerChild}
+                      whileHover={{ y: -2 }}
+                      className="text-sm text-slate-700 dark:text-slate-300 bg-white dark:bg-slate-700/70 border border-slate-200 dark:border-slate-600 px-3 py-1 rounded-lg font-medium cursor-default hover:border-blue-400 hover:text-blue-700 dark:hover:text-blue-300 transition-colors"
+                    >
+                      {skill}
+                    </motion.span>
+                  ))}
+                </motion.div>
+              </SpotlightCard>
             </motion.div>
           ))}
         </div>
